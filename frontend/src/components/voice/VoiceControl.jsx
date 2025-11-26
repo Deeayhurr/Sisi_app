@@ -1,3 +1,4 @@
+import { Microphone } from 'iconsax-react';
 import { useVoiceCommands } from '../../hooks/useVoiceCommands';
 import { useVoiceStore } from '../../store/voiceStore';
 
@@ -11,25 +12,13 @@ export default function VoiceControl({ context = {} }) {
                 onClick={startListening}
                 disabled={isListening}
                 className={`relative group ${isListening
-                        ? 'btn-primary animate-pulse'
-                        : 'btn-primary hover:scale-110'
+                    ? 'btn-primary animate-pulse'
+                    : 'btn-primary hover:scale-110'
                     } rounded-full p-5 shadow-2xl`}
                 aria-label="Voice command"
             >
                 {/* Microphone Icon */}
-                <svg
-                    className="w-7 h-7"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                >
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
-                    />
-                </svg>
+                <Microphone size={28} color="#ffffff" variant="outline" />
 
                 {/* Listening indicator */}
                 {isListening && (

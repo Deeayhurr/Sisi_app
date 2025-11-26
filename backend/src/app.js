@@ -1,10 +1,10 @@
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
 import { sequelize } from './models/index.js';
 import { errorHandler } from './middleware/errorHandler.js';
+import { createDatabaseIfNotExists } from './utils/initDatabase.js';
 
 // Routes
 import authRoutes from './routes/authRoutes.js';
@@ -19,10 +19,8 @@ dotenv.config();
 const app = express();
 
 // Middleware
-// Disable Helmet in development to prevent 403 errors
-if (process.env.NODE_ENV === 'production') {
-    app.use(helmet());
-}
+// Note: Helmet disabled to prevent CORS issues in development
+// TODO: Re-enable with proper configuration in production
 
 // CORS Configuration - Allow all origins in development
 // const corsOptions = {
@@ -85,6 +83,9 @@ const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
     try {
+        // Create database if it doesn't exist
+        await createDatabaseIfNotExists();
+
         // Test database connection
         await sequelize.authenticate();
         console.log('✅ Database connected successfully');
